@@ -1,0 +1,27 @@
+node_modules/
+www/
+site-dist/
+app/.cache/
+*.p8
+*.log
+.DS_Store
+
+# Agent files live in a separate private repository
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+GEMINI.md
+.claude/
+.agents/
+.codex/
+.cursor/
+.cursorrules
+.mcp.json
+.aider*
+
+# Secrets
+.env*
+*.p12
+*.pem
+*.key
+*.mobileprovision

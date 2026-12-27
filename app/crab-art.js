@@ -1,0 +1,10 @@
+const CR={
+dung:{n:'Dungeness',col:'#c9824f',sh:'#a35c31',tip:'#fff1dc',w:1.05,id:'White claw tips, purplish-tan shell',rule:'5¾ in minimum, 10 a day'},
+red:{n:'Red rock crab',col:'#bf3527',sh:'#8c1f18',tip:'#1c1413',w:1,id:'Black claw tips, brick-red shell',rule:'4 in minimum, 35 a day'},
+brown:{n:'Brown rock crab',col:'#96543a',sh:'#6a3623',tip:'#1c1413',w:.98,id:'Black claw tips, red spots underneath',rule:'4 in minimum, 35 a day',sp:1},
+yel:{n:'Yellow rock crab',col:'#dfae4a',sh:'#b27f26',tip:'#1c1413',w:.95,id:'Black claw tips, yellowish shell',rule:'4 in minimum, 35 a day'},
+grace:{n:'Graceful crab',col:'#b98c6c',sh:'#8d6246',tip:'#fff1dc',w:.75,id:'Small, slim legs. Easy to mistake for a Dungeness',rule:'4 in minimum, 35 a day'},
+green:{n:'European green crab',col:'#7f9150',sh:'#586a32',tip:'#cfd6a8',w:.65,id:'Five spines beside each eye. Invasive',rule:'Ask the state before keeping one'}};
+const crab=(k)=>{const c=CR[k],L=[0,1,2,3].map(i=>`<path d="M${26-i*1.5} ${32+i*5}q-14 ${-6+i*4}-${19-i*2} ${8+i*5}" stroke-width="${c.w<.9?3:4.4}"/>`).join('');
+ const half=`<g fill="none" stroke="${c.sh}" stroke-linecap="round" stroke-linejoin="round">${L}<path d="M30 25Q14 24 15 13" stroke-width="6.5"/></g><path d="M9 15Q7 4 17 1L16 8L22 4Q24 14 17 17Z" fill="${c.col}"/><path d="M17 1L16 8L13.5 3ZM22 4L16 8L20.500 9Z" fill="${c.tip}"/>`;
+ return `<svg viewBox="0 0 100 66" aria-hidden="true"><g transform="translate(${50-50*c.w} ${33-33*c.w}) scale(${c.w})">${half}<g transform="matrix(-1 0 0 1 100 0)">${half}</g><path d="M50 18Q66 17 76 26L82 31L75 38Q66 52 50 53Q34 52 25 38L18 31L24 26Q34 17 50 18Z" fill="${c.col}"/><path d="M25 38Q34 52 50 53Q66 52 75 38Q64 46 50 46Q36 46 25 38Z" fill="${c.sh}"/><path d="M36 29q5 6 3 11M64 29q-5 6-3 11M45 38h10" stroke="${c.sh}" stroke-width="1.800" fill="none" stroke-linecap="round"/>${c.sp?'<g fill="#5b2a1a"><circle cx="50" cy="26" r="1.500"/><circle cx="42" cy="24" r="1.300"/><circle cx="58" cy="24" r="1.300"/><circle cx="32" cy="33" r="1.300"/><circle cx="68" cy="33" r="1.300"/></g>':''}<circle cx="45" cy="17" r="2" fill="#111"/><circle cx="55" cy="17" r="2" fill="#111"/></g></svg>`};

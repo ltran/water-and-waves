@@ -1,0 +1,991 @@
+{
+  "state": "CA",
+  "fetchedAt": "2026-12-27T01:23:45.939Z",
+  "dungeness": {
+    "dailyLimit": 10,
+    "minInches": 5.75,
+    "measure": "measured by the shortest distance through the body from edge of shell to edge of shell directly in front of and excluding the points (lateral spines)",
+    "seasons": {
+      "mendocinoNorth": {
+        "from": "2026-11-07",
+        "to": "2027-07-30"
+      },
+      "sonomaSouth": {
+        "from": "2026-11-07",
+        "to": "2027-06-30"
+      }
+    },
+    "sfBayClosed": true,
+    "closures": [
+      {
+        "from": "the southern boundary of the Reading Rock State Marine Protected Areas",
+        "to": "Cape Mendocino, Humboldt County",
+        "north": 41.2933,
+        "south": 40.1667,
+        "notice": "CDFW has delayed the opening of the recreational Dungeness crab season in northern California from the southern boundary of the Reading Rock marine protected areas (40° 17.6' N latitude) to Cape Mendocino, Humboldt County (40⁰ 10' N. latitude) due to a public health hazard. Dungeness crab may not be taken in this area."
+      }
+    ]
+  },
+  "rockCrab": {
+    "dailyLimit": 35,
+    "minInches": 4,
+    "measure": "measured by the shortest distance through the body, from edge of shell to edge of shell at the widest part",
+    "sizeException": {
+      "where": "Humboldt Bay (Fish and Game Districts 8 and 9)",
+      "minInches": null
+    },
+    "season": "All year"
+  },
+  "otherCrabs": {
+    "dailyLimit": 35
+  },
+  "gear": {
+    "snareLoopsMax": 6,
+    "perPersonOnPublicPier": 2,
+    "trapsBannedUntil": {
+      "date": "2027-01-02",
+      "time": "8:01 a.m."
+    }
+  },
+  "advice": {
+    "discardGuts": true
+  },
+  "licenseFreePiers": [
+    {
+      "name": "Adorni Center Pier",
+      "county": "Humboldt",
+      "lat": 40.8062,
+      "lon": -124.1613,
+      "note": ""
+    },
+    {
+      "name": "Alameda Rock Wall",
+      "county": "Alameda",
+      "lat": 37.7687,
+      "lon": -122.2912,
+      "note": ""
+    },
+    {
+      "name": "Alamitos Bay (72nd Street) Jetty West",
+      "county": "Los Angeles",
+      "lat": 33.7435,
+      "lon": -118.1179,
+      "note": "On the adjacent rock wall touching land a fishing license is required"
+    },
+    {
+      "name": "Alamitos Bay Jetty East",
+      "county": "Los Angeles",
+      "lat": 33.7454,
+      "lon": -118.1147,
+      "note": "On the adjacent rock wall touching land a fishing license is required"
+    },
+    {
+      "name": "Arrowhead Marsh/MLK Pier",
+      "county": "Alameda",
+      "lat": 37.7427,
+      "lon": -122.2088,
+      "note": ""
+    },
+    {
+      "name": "Avalon Pier, Catalina Island",
+      "county": "Los Angeles (Catalina)",
+      "lat": 33.3437,
+      "lon": -118.325,
+      "note": ""
+    },
+    {
+      "name": "Avila Pier (Closed)",
+      "county": "San Luis Obispo",
+      "lat": 35.1786,
+      "lon": -120.7344,
+      "note": "Closed"
+    },
+    {
+      "name": "B St. Pier",
+      "county": "Del Norte",
+      "lat": 41.7437,
+      "lon": -124.1971,
+      "note": ""
+    },
+    {
+      "name": "Balboa Pier, Newport",
+      "county": "Orange",
+      "lat": 33.6002,
+      "lon": -117.9003,
+      "note": ""
+    },
+    {
+      "name": "Belmont Pier, Long Beach",
+      "county": "Los Angeles",
+      "lat": 33.7583,
+      "lon": -118.148,
+      "note": ""
+    },
+    {
+      "name": "Bodega Bay North Jetty",
+      "county": "Sonoma",
+      "lat": 38.3058,
+      "lon": -123.0524,
+      "note": "On the adjacent rock wall touching land a fishing license is required"
+    },
+    {
+      "name": "Bodega Bay South Jetty",
+      "county": "Sonoma",
+      "lat": 38.3046,
+      "lon": -123.0539,
+      "note": ""
+    },
+    {
+      "name": "Cabrillo Mole, Catalina Island",
+      "county": "Los Angeles (Catalina)",
+      "lat": 33.3444,
+      "lon": -118.3214,
+      "note": ""
+    },
+    {
+      "name": "Capitola Wharf",
+      "county": "Santa Cruz",
+      "lat": 36.9712,
+      "lon": -121.9537,
+      "note": ""
+    },
+    {
+      "name": "Cayucos Pier",
+      "county": "San Luis Obispo",
+      "lat": 35.4489,
+      "lon": -120.9063,
+      "note": ""
+    },
+    {
+      "name": "Crystal Pier (Pacific Beach)",
+      "county": "San Diego",
+      "lat": 32.7963,
+      "lon": -117.257,
+      "note": ""
+    },
+    {
+      "name": "Cuttings Wharf",
+      "county": "Napa",
+      "lat": 38.2261,
+      "lon": -122.3079,
+      "note": ""
+    },
+    {
+      "name": "Dana Point Harbor Pier",
+      "county": "Orange",
+      "lat": 33.4624,
+      "lon": -117.7062,
+      "note": ""
+    },
+    {
+      "name": "Dana Point Jetty",
+      "county": "Orange",
+      "lat": 33.4597,
+      "lon": -117.7064,
+      "note": ""
+    },
+    {
+      "name": "Dana Point Jetty South",
+      "county": "Orange",
+      "lat": 33.4585,
+      "lon": -117.6898,
+      "note": "On the adjacent rock wall touching land a fishing license is required"
+    },
+    {
+      "name": "Del Norte Street Pier",
+      "county": "Humboldt",
+      "lat": 40.7907,
+      "lon": -124.1873,
+      "note": ""
+    },
+    {
+      "name": "Doolittle Drive Pier",
+      "county": "Alameda",
+      "lat": 37.7311,
+      "lon": -122.2098,
+      "note": ""
+    },
+    {
+      "name": "Dumbarton Pier",
+      "county": "Alameda",
+      "lat": 37.5105,
+      "lon": -122.1112,
+      "note": ""
+    },
+    {
+      "name": "Eckley Pier",
+      "county": "Contra Costa",
+      "lat": 38.0539,
+      "lon": -122.2017,
+      "note": ""
+    },
+    {
+      "name": "Elephant Rock Pier",
+      "county": "Marin",
+      "lat": 37.8721,
+      "lon": -122.4506,
+      "note": ""
+    },
+    {
+      "name": "Embarcadero Pier",
+      "county": "San Diego",
+      "lat": 32.7033,
+      "lon": -117.1646,
+      "note": ""
+    },
+    {
+      "name": "Emeryville Marina Pier",
+      "county": "Alameda",
+      "lat": 37.8422,
+      "lon": -122.3128,
+      "note": ""
+    },
+    {
+      "name": "Estuary Park Pier",
+      "county": "Alameda",
+      "lat": 37.7893,
+      "lon": -122.267,
+      "note": ""
+    },
+    {
+      "name": "Ferry Point Pier",
+      "county": "Contra Costa",
+      "lat": 37.9093,
+      "lon": -122.3907,
+      "note": ""
+    },
+    {
+      "name": "Fort Baker Jetty",
+      "county": "Marin",
+      "lat": 37.832,
+      "lon": -122.4735,
+      "note": ""
+    },
+    {
+      "name": "Fort Baker Pier",
+      "county": "Marin",
+      "lat": 37.8319,
+      "lon": -122.4777,
+      "note": ""
+    },
+    {
+      "name": "Goleta Pier",
+      "county": "Santa Barbara",
+      "lat": 34.4167,
+      "lon": -119.8289,
+      "note": ""
+    },
+    {
+      "name": "Harford Pier, Port San Luis",
+      "county": "San Luis Obispo",
+      "lat": 35.171,
+      "lon": -120.756,
+      "note": ""
+    },
+    {
+      "name": "Hermosa Beach Pier",
+      "county": "Los Angeles",
+      "lat": 33.8618,
+      "lon": -118.4024,
+      "note": ""
+    },
+    {
+      "name": "Humboldt Bay North Jetty",
+      "county": "Humboldt",
+      "lat": 40.7661,
+      "lon": -124.2352,
+      "note": "On the adjacent rock wall touching land a fishing license is required"
+    },
+    {
+      "name": "Humboldt Bay South Jetty",
+      "county": "Humboldt",
+      "lat": 40.7593,
+      "lon": -124.2376,
+      "note": "On the adjacent rock wall touching land a fishing license is required"
+    },
+    {
+      "name": "Huntington Beach Pier",
+      "county": "Orange",
+      "lat": 33.6563,
+      "lon": -118.003,
+      "note": ""
+    },
+    {
+      "name": "Imperial Beach Pier",
+      "county": "San Diego",
+      "lat": 32.5796,
+      "lon": -117.133,
+      "note": ""
+    },
+    {
+      "name": "J Street Marina, Chula Vista, Pier",
+      "county": "San Diego",
+      "lat": 32.6245,
+      "lon": -117.1055,
+      "note": ""
+    },
+    {
+      "name": "Malibu Pier",
+      "county": "Los Angeles",
+      "lat": 34.0371,
+      "lon": -118.6766,
+      "note": ""
+    },
+    {
+      "name": "Manhattan Beach Pier",
+      "county": "Los Angeles",
+      "lat": 33.8842,
+      "lon": -118.4124,
+      "note": ""
+    },
+    {
+      "name": "Martinez Marina Pier",
+      "county": "Contra Costa",
+      "lat": 38.0272,
+      "lon": -122.1396,
+      "note": ""
+    },
+    {
+      "name": "McNears Beach County Park Pier",
+      "county": "Marin",
+      "lat": 37.992,
+      "lon": -122.4504,
+      "note": ""
+    },
+    {
+      "name": "Mission Bay Jetty North",
+      "county": "San Diego",
+      "lat": 32.7591,
+      "lon": -117.2542,
+      "note": "On the adjacent rock wall touching land a fishing license is required"
+    },
+    {
+      "name": "Monterey Coast Guard Breakwater",
+      "county": "Monterey",
+      "lat": 36.6094,
+      "lon": -121.8941,
+      "note": ""
+    },
+    {
+      "name": "Monterey Municipal Wharf 2",
+      "county": "Monterey",
+      "lat": 36.602,
+      "lon": -121.8896,
+      "note": ""
+    },
+    {
+      "name": "Morro Bay North Jetty",
+      "county": "San Luis Obispo",
+      "lat": 35.3677,
+      "lon": -120.8693,
+      "note": ""
+    },
+    {
+      "name": "Morro Bay South Jetty",
+      "county": "San Luis Obispo",
+      "lat": 35.3607,
+      "lon": -120.862,
+      "note": ""
+    },
+    {
+      "name": "Moss Landing Breakwater North",
+      "county": "Monterey",
+      "lat": 36.8078,
+      "lon": -121.7896,
+      "note": "On the adjacent rock wall touching land and on jetty inside the harbor a license is required"
+    },
+    {
+      "name": "Moss Landing Breakwater South",
+      "county": "Monterey",
+      "lat": 36.8062,
+      "lon": -121.789,
+      "note": "On the adjacent rock wall touching land and on jetty inside the harbor a license is required"
+    },
+    {
+      "name": "Newport Beach Pier",
+      "county": "Orange",
+      "lat": 33.6074,
+      "lon": -117.9293,
+      "note": ""
+    },
+    {
+      "name": "Newport Harbor North Jetty",
+      "county": "Orange",
+      "lat": 33.5933,
+      "lon": -117.8811,
+      "note": "On the adjacent rock wall touching land a fishing license is required"
+    },
+    {
+      "name": "Newport Harbor South Jetty",
+      "county": "Orange",
+      "lat": 33.5919,
+      "lon": -117.8775,
+      "note": "On the adjacent rock wall touching land a fishing license is required"
+    },
+    {
+      "name": "Ocean Beach Pier (Closed)",
+      "county": "San Diego",
+      "lat": 32.7471,
+      "lon": -117.2535,
+      "note": "Closed"
+    },
+    {
+      "name": "Oceanside Harbor Pier",
+      "county": "San Diego",
+      "lat": 33.208,
+      "lon": -117.3944,
+      "note": ""
+    },
+    {
+      "name": "Oceanside Pier",
+      "county": "San Diego",
+      "lat": 33.1941,
+      "lon": -117.3848,
+      "note": ""
+    },
+    {
+      "name": "Paradise Beach County Park Pier",
+      "county": "Marin",
+      "lat": 37.8941,
+      "lon": -122.4562,
+      "note": ""
+    },
+    {
+      "name": "Pepper Park, National City, Pier",
+      "county": "San Diego",
+      "lat": 32.6493,
+      "lon": -117.1122,
+      "note": ""
+    },
+    {
+      "name": "Pier J Fishing Pier South",
+      "county": "Los Angeles",
+      "lat": 33.7427,
+      "lon": -118.1877,
+      "note": ""
+    },
+    {
+      "name": "Halfmoon Bay Jetty West",
+      "county": "San Mateo",
+      "lat": 37.4953,
+      "lon": -122.4949,
+      "note": ""
+    },
+    {
+      "name": "Pillar Point Harbor Fishing Pier",
+      "county": "San Mateo",
+      "lat": 37.5021,
+      "lon": -122.4854,
+      "note": ""
+    },
+    {
+      "name": "Pismo Beach Pier",
+      "county": "San Luis Obispo",
+      "lat": 35.1386,
+      "lon": -120.6435,
+      "note": ""
+    },
+    {
+      "name": "Port Hueneme Pier",
+      "county": "Ventura",
+      "lat": 34.1418,
+      "lon": -119.1939,
+      "note": ""
+    },
+    {
+      "name": "Port View Park Pier",
+      "county": "Alameda",
+      "lat": 37.804,
+      "lon": -122.3395,
+      "note": ""
+    },
+    {
+      "name": "Pt. Pinole Pier",
+      "county": "Contra Costa",
+      "lat": 38.0127,
+      "lon": -122.3645,
+      "note": ""
+    },
+    {
+      "name": "Redondo Beach Pier",
+      "county": "Los Angeles",
+      "lat": 33.8396,
+      "lon": -118.3928,
+      "note": ""
+    },
+    {
+      "name": "Redondo Beach/King Harbor Breakwater",
+      "county": "Los Angeles",
+      "lat": 33.8504,
+      "lon": -118.3995,
+      "note": ""
+    },
+    {
+      "name": "San Antonio Pier",
+      "county": "Alameda",
+      "lat": 37.7843,
+      "lon": -122.2448,
+      "note": ""
+    },
+    {
+      "name": "San Clemente Pier",
+      "county": "Orange",
+      "lat": 33.4195,
+      "lon": -117.6203,
+      "note": ""
+    },
+    {
+      "name": "San Leandro Marina Pier (Closed)",
+      "county": "Alameda",
+      "lat": 37.6954,
+      "lon": -122.1915,
+      "note": "Closed"
+    },
+    {
+      "name": "San Simeon Pier",
+      "county": "San Luis Obispo",
+      "lat": 35.6429,
+      "lon": -121.1876,
+      "note": ""
+    },
+    {
+      "name": "Santa Barbara Breakwater",
+      "county": "Santa Barbara",
+      "lat": 34.4031,
+      "lon": -119.6918,
+      "note": ""
+    },
+    {
+      "name": "Santa Cruz Harbor Breakwater East",
+      "county": "Santa Cruz",
+      "lat": 36.9615,
+      "lon": -122.0013,
+      "note": "On the adjacent rock wall touching land a fishing license is required"
+    },
+    {
+      "name": "Santa Cruz Harbor Breakwater West",
+      "county": "Santa Cruz",
+      "lat": 36.9607,
+      "lon": -122.0022,
+      "note": "On the adjacent rock wall touching land a fishing license is required"
+    },
+    {
+      "name": "Santa Cruz Wharf",
+      "county": "Santa Cruz",
+      "lat": 36.9623,
+      "lon": -122.023,
+      "note": ""
+    },
+    {
+      "name": "Santa Monica Pier",
+      "county": "Los Angeles",
+      "lat": 34.0099,
+      "lon": -118.4968,
+      "note": ""
+    },
+    {
+      "name": "Seal Beach Pier",
+      "county": "Orange",
+      "lat": 33.7387,
+      "lon": -118.1068,
+      "note": ""
+    },
+    {
+      "name": "Shelter Island Pier",
+      "county": "San Diego",
+      "lat": 32.7117,
+      "lon": -117.2283,
+      "note": ""
+    },
+    {
+      "name": "Shoreline Village Pier 1",
+      "county": "Los Angeles",
+      "lat": 33.7577,
+      "lon": -118.1905,
+      "note": ""
+    },
+    {
+      "name": "Shoreline Village Pier 2",
+      "county": "Los Angeles",
+      "lat": 33.7572,
+      "lon": -118.1893,
+      "note": ""
+    },
+    {
+      "name": "Shoreline Village Pier 3",
+      "county": "Los Angeles",
+      "lat": 33.7567,
+      "lon": -118.188,
+      "note": ""
+    },
+    {
+      "name": "Spud Point Public Pier",
+      "county": "Sonoma",
+      "lat": 38.3272,
+      "lon": -123.0564,
+      "note": ""
+    },
+    {
+      "name": "Stearn's Wharf",
+      "county": "Santa Barbara",
+      "lat": 34.4119,
+      "lon": -119.6888,
+      "note": ""
+    },
+    {
+      "name": "Torpedo Wharf (Fort Point) Pier",
+      "county": "San Francisco",
+      "lat": 37.8086,
+      "lon": -122.4706,
+      "note": ""
+    },
+    {
+      "name": "Venice Pier",
+      "county": "Los Angeles",
+      "lat": 33.9785,
+      "lon": -118.4678,
+      "note": ""
+    },
+    {
+      "name": "Ventura Pier",
+      "county": "Ventura",
+      "lat": 34.2755,
+      "lon": -119.2907,
+      "note": ""
+    },
+    {
+      "name": "Oceanside Jetty East",
+      "county": "San Diego",
+      "lat": 33.2069,
+      "lon": -117.3992,
+      "note": "On the adjacent rock wall touching land a fishing license is required"
+    },
+    {
+      "name": "Pier J Fishing Pier North",
+      "county": "Los Angeles",
+      "lat": 33.7459,
+      "lon": -118.1888,
+      "note": ""
+    },
+    {
+      "name": "Halfmoon Bay Jetty East",
+      "county": "San Mateo",
+      "lat": 37.4997,
+      "lon": -122.4751,
+      "note": ""
+    },
+    {
+      "name": "Cabrillo Beach Fishing Pier",
+      "county": "Los Angeles",
+      "lat": 33.7084,
+      "lon": -118.2772,
+      "note": "On the adjacent breakwater a fishing license is required"
+    },
+    {
+      "name": "Coronado Fishing Pier",
+      "county": "San Diego",
+      "lat": 32.6996,
+      "lon": -117.1699,
+      "note": ""
+    },
+    {
+      "name": "Shoreline Aquatic Park Pier 1",
+      "county": "Los Angeles",
+      "lat": 33.7603,
+      "lon": -118.1972,
+      "note": ""
+    },
+    {
+      "name": "Shoreline Aquatic Park Pier 2",
+      "county": "Los Angeles",
+      "lat": 33.7597,
+      "lon": -118.1949,
+      "note": ""
+    },
+    {
+      "name": "Marina Del Rey South Jetty",
+      "county": "Los Angeles",
+      "lat": 33.9623,
+      "lon": -118.4564,
+      "note": ""
+    },
+    {
+      "name": "Marina Del Rey North Jetty",
+      "county": "Los Angeles",
+      "lat": 33.9633,
+      "lon": -118.4606,
+      "note": "On the adjacent rock wall touching land a fishing license is required"
+    },
+    {
+      "name": "Port San Luis Breakwater",
+      "county": "San Luis Obispo",
+      "lat": 35.1579,
+      "lon": -120.7525,
+      "note": ""
+    },
+    {
+      "name": "Morro Bay North T-Pier",
+      "county": "San Luis Obispo",
+      "lat": 35.3708,
+      "lon": -120.8582,
+      "note": ""
+    },
+    {
+      "name": "Morro Bay South T-Pier",
+      "county": "San Luis Obispo",
+      "lat": 35.3695,
+      "lon": -120.8557,
+      "note": ""
+    },
+    {
+      "name": "Anchor Memorial Park Pier",
+      "county": "San Luis Obispo",
+      "lat": 35.3675,
+      "lon": -120.8543,
+      "note": ""
+    },
+    {
+      "name": "Redwood City Pier",
+      "county": "San Mateo",
+      "lat": 37.5046,
+      "lon": -122.2136,
+      "note": ""
+    },
+    {
+      "name": "Coyote Point Jetty",
+      "county": "San Mateo",
+      "lat": 37.5914,
+      "lon": -122.3166,
+      "note": ""
+    },
+    {
+      "name": "Oyster Point Pier",
+      "county": "San Mateo",
+      "lat": 37.6619,
+      "lon": -122.3741,
+      "note": ""
+    },
+    {
+      "name": "Sierra Point Pier",
+      "county": "San Mateo",
+      "lat": 37.6776,
+      "lon": -122.3811,
+      "note": ""
+    },
+    {
+      "name": "Candlestick Fishing Pier",
+      "county": "San Francisco",
+      "lat": 37.7081,
+      "lon": -122.3745,
+      "note": ""
+    },
+    {
+      "name": "Islais Creek Pier",
+      "county": "San Francisco",
+      "lat": 37.747,
+      "lon": -122.388,
+      "note": ""
+    },
+    {
+      "name": "Agua Vista Pier",
+      "county": "San Francisco",
+      "lat": 37.7661,
+      "lon": -122.386,
+      "note": ""
+    },
+    {
+      "name": "South Beach Harbor Pier",
+      "county": "San Francisco",
+      "lat": 37.7784,
+      "lon": -122.3861,
+      "note": ""
+    },
+    {
+      "name": "Pier 14",
+      "county": "San Francisco",
+      "lat": 37.794,
+      "lon": -122.3906,
+      "note": ""
+    },
+    {
+      "name": "Pier 7",
+      "county": "San Francisco",
+      "lat": 37.7994,
+      "lon": -122.3956,
+      "note": ""
+    },
+    {
+      "name": "Pier 45",
+      "county": "San Francisco",
+      "lat": 37.8109,
+      "lon": -122.4199,
+      "note": ""
+    },
+    {
+      "name": "Fort Mason Pier 3",
+      "county": "San Francisco",
+      "lat": 37.8084,
+      "lon": -122.4302,
+      "note": ""
+    },
+    {
+      "name": "Fort Mason Pier 2",
+      "county": "San Francisco",
+      "lat": 37.8082,
+      "lon": -122.4314,
+      "note": ""
+    },
+    {
+      "name": "Saint Francis Jetty",
+      "county": "San Francisco",
+      "lat": 37.8081,
+      "lon": -122.4415,
+      "note": ""
+    },
+    {
+      "name": "Veteran's Pier",
+      "county": "Alameda",
+      "lat": 37.748,
+      "lon": -122.237,
+      "note": "On the adjacent walking bridge a fishing license is required"
+    },
+    {
+      "name": "Union Point Park Pier",
+      "county": "Alameda",
+      "lat": 37.776,
+      "lon": -122.2418,
+      "note": ""
+    },
+    {
+      "name": "San Antonio North (Best Western) Pier",
+      "county": "Alameda",
+      "lat": 37.7861,
+      "lon": -122.2474,
+      "note": ""
+    },
+    {
+      "name": "Webster St. (Jack London) Pier",
+      "county": "Alameda",
+      "lat": 37.7925,
+      "lon": -122.274,
+      "note": ""
+    },
+    {
+      "name": "Acqua Hotel Pier",
+      "county": "Marin",
+      "lat": 37.8882,
+      "lon": -122.5187,
+      "note": ""
+    },
+    {
+      "name": "Barbara and Jay Vincent Park Pier",
+      "county": "Contra Costa",
+      "lat": 37.9086,
+      "lon": -122.3518,
+      "note": ""
+    },
+    {
+      "name": "Barbara and Jay Vincent Park Jetty",
+      "county": "Contra Costa",
+      "lat": 37.9077,
+      "lon": -122.3534,
+      "note": ""
+    },
+    {
+      "name": "John J Sheridan Pier",
+      "county": "Contra Costa",
+      "lat": 37.9095,
+      "lon": -122.3605,
+      "note": ""
+    },
+    {
+      "name": "Benicia Point Fishing Pier",
+      "county": "Solano",
+      "lat": 38.0444,
+      "lon": -122.1651,
+      "note": ""
+    },
+    {
+      "name": "9th Street Pier, Benicia",
+      "county": "Solano",
+      "lat": 38.0579,
+      "lon": -122.1747,
+      "note": ""
+    },
+    {
+      "name": "Vallejo Launch Ramp Fishing Pier",
+      "county": "Solano",
+      "lat": 38.0955,
+      "lon": -122.258,
+      "note": ""
+    },
+    {
+      "name": "Vallejo Waterfront (Independence Park)",
+      "county": "Solano",
+      "lat": 38.0983,
+      "lon": -122.2616,
+      "note": ""
+    },
+    {
+      "name": "Cullinan Ranch Fishing Pier",
+      "county": "Solano",
+      "lat": 38.1369,
+      "lon": -122.3443,
+      "note": ""
+    },
+    {
+      "name": "Shollenberger Pier",
+      "county": "Sonoma",
+      "lat": 38.2232,
+      "lon": -122.6052,
+      "note": ""
+    },
+    {
+      "name": "Point Arena Pier",
+      "county": "Mendocino",
+      "lat": 38.9146,
+      "lon": -123.7105,
+      "note": ""
+    },
+    {
+      "name": "Noyo River Jetty",
+      "county": "Mendocino",
+      "lat": 39.4281,
+      "lon": -123.81,
+      "note": "On the adjacent rock wall touching land a fishing license is required"
+    },
+    {
+      "name": "Bimla Rhinehart Vista Point",
+      "county": "San Francisco",
+      "lat": 37.8142,
+      "lon": -122.3586,
+      "note": ""
+    },
+    {
+      "name": "Pacifica Pier (Closed)",
+      "county": "San Mateo",
+      "lat": 37.6334,
+      "lon": -122.4949,
+      "note": "Closed"
+    },
+    {
+      "name": "San Francisco Municipal Wharf \"Muni\" Pier (Closed)",
+      "county": "San Francisco",
+      "lat": 37.8103,
+      "lon": -122.4261,
+      "note": "Closed"
+    }
+  ],
+  "sources": {
+    "booklet": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=239985&inline",
+    "bookletUpdated": "2026-07-17",
+    "index": "https://wildlife.ca.gov/Fishing/Ocean/Regulations/Sport-Fishing/Invertebrate-Fishing-Regs",
+    "inseason": "https://wildlife.ca.gov/Fishing/Ocean/Regulations/Inseason",
+    "sanFrancisco": "https://wildlife.ca.gov/Fishing/Ocean/Regulations/Fishing-Map/San-Francisco",
+    "sfBay": "https://wildlife.ca.gov/Fishing/Ocean/Regulations/Fishing-Map/SF-Bay",
+    "northern": "https://wildlife.ca.gov/Fishing/Ocean/Regulations/Fishing-Map/Northern",
+    "mendocino": "https://wildlife.ca.gov/Fishing/Ocean/Regulations/Fishing-Map/Mendocino",
+    "central": "https://wildlife.ca.gov/Fishing/Ocean/Regulations/Fishing-Map/Central",
+    "piers": "https://services2.arcgis.com/Uq9r85Potqm3MfRV/arcgis/rest/services/biosds3090_fmu/FeatureServer/0/query?where=1%3D1&outFields=pier,county,notes&outSR=4326&resultRecordCount=2000&f=json"
+  }
+}

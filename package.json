@@ -1,0 +1,28 @@
+{
+  "name": "crab-times",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node app/server.mjs",
+    "phone": "node app/server.mjs --phone",
+    "rules": "node scripts/update-ca-crab-rules.mjs && node scripts/update-or-wa-crab-rules.mjs",
+    "build": "node app/build.mjs",
+    "ios:build": "node app/ios.mjs && npx cap copy ios",
+    "site": "node app/site.mjs"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/local-notifications": "^9.0.1",
+    "@capacitor/preferences": "^9.0.3",
+    "@capacitor/splash-screen": "^9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "esbuild": "^0.28.2"
+  }
+}

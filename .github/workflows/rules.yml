@@ -1,0 +1,28 @@
+name: Daily crab rules
+# Reads the three states' sites and updates the web pages the iPhone app checks.
+# If a state page changes and a rule can't be read, this fails, GitHub emails you, and the last good rules stay up.
+on:
+  schedule:
+    - cron: '20 13 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: { group: pages }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: sudo apt-get update -q && sudo apt-get install -yq poppler-utils
+      - run: npm run rules
+      - run: npm run site
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: site-dist }
+      - id: deploy
+        uses: actions/deploy-pages@v5

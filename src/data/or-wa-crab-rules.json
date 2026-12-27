@@ -1,0 +1,39 @@
+{
+  "fetchedAt": "2026-12-27T01:23:46.083Z",
+  "OR": {
+    "dungeness": {
+      "dailyLimit": 12,
+      "minInches": 5.75,
+      "malesOnly": true
+    },
+    "redRock": {
+      "dailyLimit": 24
+    },
+    "green": {
+      "dailyLimit": 35
+    },
+    "oceanClosed": "Oct. 16 - Nov. 30",
+    "crabOpen": true,
+    "status": "Check ODA Shellfish Safety website or call 1-800-448-2474 prior to harvesting crab. OPEN coastwide."
+  },
+  "WA": {
+    "dungeness": {
+      "dailyLimit": 6,
+      "minInches": 6,
+      "malesOnly": true
+    },
+    "redRock": {
+      "dailyLimit": 6,
+      "minInches": 5
+    },
+    "green": {
+      "possession": "illegal alive"
+    }
+  },
+  "sources": {
+    "oregon": "https://myodfw.com/node/698",
+    "oregonStatus": "https://myodfw.com/recreation-report/crabbing-clamming-report",
+    "washington": "https://wdfw.wa.gov/fishing/shellfishing-regulations/crab/coastal",
+    "washingtonGreen": "https://wdfw.wa.gov/species-habitats/invasive/carcinus-maenas"
+  }
+}

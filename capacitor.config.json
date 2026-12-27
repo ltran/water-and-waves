@@ -1,0 +1,20 @@
+{
+  "appId": "com.waterandwaves.app",
+  "appName": "Crab Times",
+  "webDir": "www",
+  "backgroundColor": "#0a4a52",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true,
+      "launchShowDuration": 3000,
+      "backgroundColor": "#0a4a52"
+    },
+    "SystemBars": {
+      "style": "DARK"
+    }
+  }
+}
