@@ -9,7 +9,8 @@
 // Limits and sizes must match in both sources. If they don't, or a rule can't be found, the script
 // stops and leaves the old file alone rather than save a guess.
 // Don't use section 29.85 in the HTML of CDFW's invertebrate page: it is an old copy, commented out.
-// Needs Node 18+ and pdftotext (included with Git for Windows; poppler-utils on Mac and Linux).
+// Needs Node 18+ and Xpdf's pdftotext (included with Git for Windows). Poppler's pdftotext lays the table out
+// differently, so the script stops with "no row" there.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -86,7 +87,7 @@ async function booklet(indexHtml) {
     const run = (...a) => execFileSync(PDFTOTEXT, ['-enc', 'UTF-8', ...a, file, '-'], { encoding: 'utf8', maxBuffer: 1e8, stdio: ['ignore', 'pipe', 'ignore'] }).replace(/[’‘]/g, "'");
     return { url, prose: run().replace(/\s+/g, ' '), table: run('-layout') };
   } catch (e) {
-    throw new Error(e.code == 'ENOENT' ? 'pdftotext is missing. Install Git for Windows or poppler-utils, or set PDFTOTEXT to its path.' : e.message);
+    throw new Error(e.code == 'ENOENT' ? 'pdftotext is missing. Install Git for Windows or the Xpdf tools, or set PDFTOTEXT to its path.' : e.message);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
 

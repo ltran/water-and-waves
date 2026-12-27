@@ -11,17 +11,28 @@ permissions:
   id-token: write
 concurrency: { group: pages }
 jobs:
-  publish:
-    runs-on: ubuntu-latest
+  read:
+    # Windows, because its Git includes the Xpdf pdftotext. Poppler's version scrambles the booklet's crab table.
+    runs-on: windows-latest
     timeout-minutes: 10
-    environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
+    permissions: { contents: read }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with: { node-version: 24 }
-      - run: sudo apt-get update -q && sudo apt-get install -yq poppler-utils
-      - run: npm run rules
+      - run: node scripts/update-ca-crab-rules.mjs
+      - run: node scripts/update-or-wa-crab-rules.mjs
       - run: npm run site
+      - uses: actions/upload-artifact@v7
+        with: { name: site, path: site-dist, if-no-files-found: error }
+  publish:
+    needs: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { name: site, path: site-dist }
       - uses: actions/upload-pages-artifact@v5
         with: { path: site-dist }
       - id: deploy
