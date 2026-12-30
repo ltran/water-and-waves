@@ -1,6 +1,6 @@
 // Puts the template, data and rules together into one HTML page.
 import fs from 'node:fs';
-const F = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
+const F = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8').replaceAll('\r\n', '\n'); // Windows checkouts can change line endings
 const js = o => JSON.stringify(o).replace(/</g, '\\u003c');
 export const rules = () => ({ ca: JSON.parse(F('../src/data/ca-crab-rules.json')), ow: JSON.parse(F('../src/data/or-wa-crab-rules.json')) });
 export function page({ app = false, forecast, native = '', rulesUrl = '', privacyUrl = '', web = false }) {
