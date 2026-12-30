@@ -1,6 +1,7 @@
-// Writes site-dist/: rules.json for the iPhone app, plus the privacy and support pages the App Store asks for.
+// Writes site-dist/: the web app, rules.json, and the privacy and support pages the App Store asks for.
 import fs from 'node:fs';
-import { rules } from './page.mjs';
+import { page as appPage, rules } from './page.mjs';
+import { SW, MAN } from './pwa.mjs';
 const at = f => new URL('../' + f, import.meta.url), cfg = JSON.parse(fs.readFileSync(at('app.config.json'), 'utf8'));
 const mail = cfg.supportEmail ? `<a href="mailto:${cfg.supportEmail}">${cfg.supportEmail}</a>` : 'the address on the App Store page';
 const page = (t, b) => `<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t} | ${cfg.name}</title><style>:root{color-scheme:light dark}body{font:17px/1.6 -apple-system,system-ui,sans-serif;max-width:640px;margin:0 auto;padding:32px 20px}h1{line-height:1.15}</style><h1>${t}</h1>${b}</html>`;
@@ -8,9 +9,18 @@ fs.mkdirSync(at('site-dist'), { recursive: true });
 fs.writeFileSync(at('site-dist/rules.json'), JSON.stringify(rules()));
 fs.writeFileSync(at('site-dist/privacy.html'), page('Privacy policy', `<p>Updated December 26, 2026.</p>
 <p>${cfg.name} has no accounts, ads, analytics or tracking. We do not collect any personal information.</p>
-<h2>What stays on your phone</h2><p>Your ZIP code, crab choice, pinned spots and saved trips are stored on your device. They may be part of your own iPhone backup. Deleting the app deletes them. Trip reminders are scheduled by your phone and never leave it.</p>
-<h2>What the app downloads</h2><p>The app gets forecasts from NOAA, the National Weather Service and Open-Meteo, and crab rules from our website. These requests ask only about the app's own fishing spots, not your ZIP code or location. Like any website, those services can see your internet address when your phone connects, and their own policies apply.</p>
+<h2>What stays on your phone</h2><p>Your ZIP code, crab choice, pinned spots and saved trips are stored on your device. They may be part of your own iPhone backup. Deleting the app deletes them. Trip reminders are scheduled by your phone and never leave it. In the web version, they stay in your browser until you clear this site's data.</p>
+<h2>What the app downloads</h2><p>The app gets forecasts from NOAA, the National Weather Service and Open-Meteo, and crab rules from our website, which GitHub hosts. These requests ask only about the app's own fishing spots, not your ZIP code or location. Like any website, those services can see your internet address when your phone connects, and their own policies apply.</p>
 <h2>Questions</h2><p>Contact ${mail}.</p>`));
 fs.writeFileSync(at('site-dist/support.html'), page('Support', `<p>Questions, a wrong crab limit, or a spot that has closed? Contact ${mail}.</p><p>Always check your state's own page before you keep a crab: <a href="https://wildlife.ca.gov/Fishing/Ocean">California</a>, <a href="https://myodfw.com/crabbing-clamming">Oregon</a>, <a href="https://wdfw.wa.gov/fishing/shellfishing-regulations/crab/coastal">Washington</a>.</p><p><a href="privacy.html">Privacy policy</a></p>`));
-fs.writeFileSync(at('site-dist/index.html'), page(cfg.name, '<p>The best times to crab from shore with a snare in California, Oregon and Washington.</p><p><a href="support.html">Support</a> · <a href="privacy.html">Privacy policy</a></p>'));
+// The web app fetches live forecasts itself. This one only shows while the first load runs.
+let forecast = JSON.parse(fs.readFileSync(at('app/saved-forecast.json'), 'utf8'));
+try {
+  const loadAll = new Function(fs.readFileSync(at('app/forecast.js'), 'utf8') + ';return loadAll')();
+  forecast = await loadAll(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date()));
+} catch (e) { console.log('Using the saved forecast:', e.message); }
+fs.writeFileSync(at('site-dist/index.html'), appPage({ app: true, web: true, forecast, rulesUrl: 'rules.json', privacyUrl: 'privacy.html' }));
+fs.writeFileSync(at('site-dist/sw.js'), SW);
+fs.writeFileSync(at('site-dist/manifest.json'), MAN);
+for (const i of ['icon-180.png', 'icon-512.png']) fs.copyFileSync(at('app/' + i), at('site-dist/' + i));
 console.log('Built site-dist/');

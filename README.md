@@ -11,6 +11,11 @@ Needs Node 24 or newer and `pdftotext` (included with Git for Windows). The web 
 - `scripts/` reads crab rules from each state's site into `src/data/`. A failed read keeps the old rules. Run by hand with `npm run rules`.
 - `app/app.html` is the app itself. `npm run build` writes the single-file demo, `prototype/crab-times-v2.html`.
 
+## Website
+
+https://ltran.github.io/water-and-waves/ is the same app on GitHub Pages. The phone fetches its own forecasts, every 30 minutes while the page is open.
+`npm run site` builds it into `site-dist/`. A push that changes the app, and a daily job, rebuild it (`.github/workflows/rules.yml`).
+
 ## iPhone app
 
 `npm run ios:build` builds the web files and copies them into the Xcode project in `ios/`. Steps to ship it are in `docs/ship-ios.md`.

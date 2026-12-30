@@ -8,6 +8,7 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { page, rules } from './page.mjs';
+import { SW, MAN } from './pwa.mjs';
 
 const PORT = +process.env.PORT || 4173, HOST = process.argv.includes('--phone') ? '0.0.0.0' : '127.0.0.1';
 const dir = fileURLToPath(new URL('.', import.meta.url)), CACHE = path.join(dir, '.cache'), FC = path.join(CACHE, 'forecast.json');
@@ -30,12 +31,6 @@ async function updateRules() {
   const r = rules(), old = x => Date.now() - Date.parse(x.fetchedAt) > DAY;
   await Promise.all([old(r.ca) && run('update-ca-crab-rules.mjs'), old(r.ow) && run('update-or-wa-crab-rules.mjs')]);
 }
-
-const SW = `const C='crab-1';self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.add('/')).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||u.origin!=location.origin)return;
-e.respondWith(fetch(e.request).then(r=>{if(r.ok){const k=r.clone();e.waitUntil(caches.open(C).then(c=>c.put(u.pathname,k)))}return r}).catch(async()=>(await caches.match(u.pathname))||Response.error()))});`;
-const MAN = JSON.stringify({ name: 'Crab Times', short_name: 'Crab Times', start_url: '/', display: 'standalone', background_color: '#0a4a52', theme_color: '#0a4a52', icons: [180, 512].map(s => ({ src: `/icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png' })) });
 
 http.createServer(async (q, r) => {
   const send = (type, body, code = 200) => { r.writeHead(code, { 'Content-Type': type, 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' }); r.end(q.method == 'HEAD' ? undefined : body); };

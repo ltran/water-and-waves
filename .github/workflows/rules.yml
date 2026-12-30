@@ -1,7 +1,10 @@
-name: Daily crab rules
-# Reads the three states' sites and updates the web pages the iPhone app checks.
+name: Website and daily crab rules
+# Reads the three states' sites, then updates the web app and the crab rules the iPhone app checks.
 # If a state page changes and a rule can't be read, this fails, GitHub emails you, and the last good rules stay up.
 on:
+  push:
+    branches: [main]
+    paths: ['app/**', 'app.config.json', 'scripts/**', '.github/workflows/rules.yml']
   schedule:
     - cron: '20 13 * * *'
   workflow_dispatch:

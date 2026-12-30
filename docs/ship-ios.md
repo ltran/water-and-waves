@@ -5,7 +5,7 @@ You don't need a Mac. GitHub's Macs build, sign and upload the app.
 ## Once
 1. **Apple Developer Program**: join at developer.apple.com/programs (yearly fee).
 2. **GitHub**: put this project in a repository with a `main` branch. The free plan needs it to be public for the web pages in step 3.
-3. **Web pages**: in the repository, Settings > Pages > Source: GitHub Actions. Then Actions > Daily crab rules > Run workflow. This puts up the crab rules the app checks, the privacy policy and the support page.
+3. **Web pages**: in the repository, Settings > Pages > Source: GitHub Actions. Then Actions > Website and daily crab rules > Run workflow. This puts up the crab rules the app checks, the privacy policy and the support page.
 4. **Settings**: fill in `app.config.json`.
    - `siteUrl`: the Pages address, such as `https://NAME.github.io/REPO`
    - `supportEmail`: public, so use one made for this app
