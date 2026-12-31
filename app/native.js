@@ -1,5 +1,6 @@
 // iPhone-only features. Bundled into www/index.html by app/ios.mjs; everywhere else window.NAT is undefined.
 import { SystemBars } from '@capacitor/core';
+import { Geolocation } from '@capacitor/geolocation';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { Preferences } from '@capacitor/preferences';
 import { SplashScreen } from '@capacitor/splash-screen';
@@ -29,6 +30,8 @@ export function reminders(trips, now = Date.now()) {
 let queue = Promise.resolve(), bar = '';
 window.NAT = {
   restored,
+  // Asks for permission the first time. The answer stays on the phone.
+  locate: async () => { const { coords } = await Geolocation.getCurrentPosition({ enableHighAccuracy: false, timeout: 15000, maximumAge: 6e5 }); return { la: coords.latitude, lo: coords.longitude }; },
   save: json => quiet(Preferences.set({ key: KEY, value: json })),
   ready: () => quiet(SplashScreen.hide()),
   bar: light => { const style = light ? 'LIGHT' : 'DARK'; if (style != bar) { bar = style; quiet(SystemBars.setStyle({ style })); } },

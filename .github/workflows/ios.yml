@@ -32,6 +32,8 @@ jobs:
           BUNDLE=$(node -p 'require("./app.config.json").bundleId')
           xcrun simctl boot "$ID" && xcrun simctl bootstatus "$ID" -b
           xcrun simctl install "$ID" build/Build/Products/Debug-iphonesimulator/App.app
+          xcrun simctl privacy "$ID" grant location "$BUNDLE"
+          xcrun simctl location "$ID" set 37.77,-122.42
           xcrun simctl launch "$ID" "$BUNDLE"
           sleep 20
           xcrun simctl io "$ID" screenshot simulator.png
