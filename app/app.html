@@ -63,7 +63,7 @@ nav button{font-size:13px;font-weight:600;display:grid;justify-items:center;alig
 .fv{background:#0d5a63;border-radius:22px;padding:12px 16px 16px;margin-top:12px}.fv h4{font-size:20px;line-height:1.2}.fv p{font-size:15px;line-height:1.4}.up{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:12px 0 2px;font-size:14px;line-height:1.3}.up b{display:block;font-size:18px}.up .bad b{color:#ffb595}.al{background:#ffe3d6;color:#5a1b04;border-radius:12px;padding:9px 12px;margin-top:10px;font-weight:600}
 .pr{display:grid;grid-template-columns:1fr 44px;align-items:center;border-top:1px solid #8883}.pr .sp{border:0}
 body.app .wrap{display:block;padding:0;max-width:none}body.app .txt{display:none}body.app{background:#06262b}body.app #ph{margin:20px auto}
-@media(max-width:600px){body.app{position:fixed;inset:0;overflow:hidden}body.app #ph{width:100%;height:100dvh;margin:0;border-radius:0;box-shadow:none;padding:0}body.app nav{height:calc(78px + env(safe-area-inset-bottom)/2)}body.app .hd,body.app .pad,body.app .ob,body.app .pg{padding-top:calc(24px + env(safe-area-inset-top))}body.app .mt{top:calc(12px + env(safe-area-inset-top))}}
+@media(max-width:600px){body.app{position:fixed;inset:0;overflow:hidden}body.app #ph{width:100%;height:100dvh;margin:0;border-radius:0;box-shadow:none;padding:0}body.app nav{height:calc(78px + env(safe-area-inset-bottom)/2)}body.app .hd,body.app .pad,body.app .ob,body.app .pg{padding-top:calc(24px + env(safe-area-inset-top))}body.app .mt{top:calc(12px + env(safe-area-inset-top))}body.app .mt::before{content:'';position:absolute;inset:calc(-12px - env(safe-area-inset-top)) 0 auto;height:env(safe-area-inset-top);background:#0a4a52}body.app .zm{top:calc(76px + env(safe-area-inset-top))}}
 .off{position:absolute;z-index:9;left:12px;right:12px;bottom:88px;background:#ffe3d6;color:#5a1b04;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:600;line-height:1.35}
 .abt h2{font-size:20px;margin:22px 0 6px;line-height:1.25}.abt p,.abt li{font-size:15px;line-height:1.45;margin-top:6px}.abt ul{margin:0;padding-left:18px}.abt a{color:#1c5a66}
 /*APPHEAD*/</style></head><body>
@@ -240,7 +240,7 @@ const V={z:1,x:0,y:0,k:''},VX=195;let VY=232;
 // Pinned spots far away stay on the map, but don't count as near you.
 const mArea=()=>{const L=area().filter(s=>!s.closed),N=S.F.near=='all'?L:L.filter(s=>dist(s)<=+S.F.near);return N.length?N:L};
 // Fit the spots into the part of the map left free by the buttons and the panel.
-const fit=()=>{const R=ph.getBoundingClientRect(),q=Math.max(R.width/390,R.height/820)||1,mt=$('.mt',ph),pn=$('.pan',ph),t=mt?(mt.getBoundingClientRect().bottom-R.top)/q:76,u=pn?(pn.getBoundingClientRect().top-R.top)/q:390;VY=(t+u)/2+18;const near=mArea(),L=S.sel&&!area().includes(spot(S.sel))?[spot(S.sel)]:area().filter(s=>near.includes(s)||s.closed&&!pinned(s)),H=S.home&&!S.sel&&L.some(s=>dist(s)<=40)&&(S.home.zip||S.home.gps)?[{lon:S.home.lo,lat:S.home.la}]:[],xs=[...L,...H].map(s=>px(s.lon)),ys=[...L,...H].map(s=>py(s.lat)),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);V.x=(a+b)/2;V.y=(c+d)/2;V.z=Math.max(.05,Math.min(1.6,(R.width/q-160)/(b-a+1),Math.max(50,u-t-96)/(d-c+1)))};
+const fit=()=>{const R=ph.getBoundingClientRect(),q=Math.max(R.width/390,R.height/820)||1,mt=$('.mt',ph),pn=$('.pan',ph),t=mt?(mt.getBoundingClientRect().bottom-R.top)/q:76,u=pn?(pn.getBoundingClientRect().top-R.top)/q:390;V.t=t;V.u=0;VY=(t+u)/2+18;const near=mArea(),L=S.sel&&!area().includes(spot(S.sel))?[spot(S.sel)]:area().filter(s=>near.includes(s)||s.closed&&!pinned(s)),H=S.home&&!S.sel&&L.some(s=>dist(s)<=40)&&(S.home.zip||S.home.gps)?[{lon:S.home.lo,lat:S.home.la}]:[],xs=[...L,...H].map(s=>px(s.lon)),ys=[...L,...H].map(s=>py(s.lat)),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);V.x=(a+b)/2;V.y=(c+d)/2;V.z=Math.max(.05,Math.min(1.6,(R.width/q-160)/(b-a+1),Math.max(50,u-t-96)/(d-c+1)))};
 // The map shows one moment. S.mt is null while it follows the clock; S.md is the day picked below the slider.
 const mBase=()=>S.md&&S.md!=DAYS[0]?dayT(S.md):Math.floor(NOW/5)*5,mT=()=>S.mt??NOW;
 // What a spot is like at time t: inside a slack window it has a grade, otherwise it waits for the next one.
@@ -320,6 +320,9 @@ let last='';const SCR={};
 function draw(){const k=S.ob?'ob':S.about?'about':S.pick?'pick':S.crab?'c'+S.crab:S.win?'w'+S.win:S.tab+(S.tab=='week'?'':S.sel),sc=[...ph.querySelectorAll('.ob,.pg,.pan,.sc')].pop(),y=(sc&&last&&(SCR[last]=sc.scrollTop),SCR[k]||0),w=S.win&&unkey(S.win);last=k;
  ph.innerHTML=S.ob?ob():({week,day,map,crabs:crabsTab,mine})[S.tab]()+nav()+(w?page(w):'')+(S.crab?crabPage(S.crab):'')+(S.pick?chooser():'')+(S.about?about():'');if(S.about)for(const a of ph.querySelectorAll('.abt a'))a.target='_blank';NAT&&NAT.bar(!S.ob&&!!(S.about||S.pick||S.crab||w));if(!S.ob&&S.tab=='day')live();if(!S.ob&&S.tab=='map'&&V.f){V.f=0;fit();$('.map',ph).innerHTML=mapSvg()}const n=[...ph.querySelectorAll('.ob,.pg,.pan,.sc')].pop();if(n)n.scrollTop=y}
 const land=quiet=>{S.ob=0;S.st=null;if(!quiet){S.sel='';const p=picks(1)[0],a=area().find(s=>!s.closed);S.spot=p?p.s.id:a.id;setT()}save();draw()};
+// The iPhone reports its notch a moment after launch, so check that the map still fits.
+const refit=()=>{const m=$('.mt',ph);if(!m||V.u)return;const R=ph.getBoundingClientRect(),t=(m.getBoundingClientRect().bottom-R.top)/Math.max(R.width/390,R.height/820);if(Math.abs(t-V.t)>1){fit();$('.map',ph).innerHTML=mapSvg()}};
+addEventListener('resize',()=>{if($('.mt',ph)&&!V.u){fit();$('.map',ph).innerHTML=mapSvg()}});for(const t of[300,1000,3000])setTimeout(refit,t);
 let moved=false,drag=null;
 ph.addEventListener('click',e=>{const b=e.target.closest('button,[data-pin]');if(!b||moved)return;const d=b.dataset;
  if('ob'in d){ZV=S.home&&S.home.zip||'';S.ob=S.ob?0:1;S.win=null;return draw()}
@@ -328,7 +331,7 @@ ph.addEventListener('click',e=>{const b=e.target.closest('button,[data-pin]');if
  if('skip'in d){S.home=null;S.man=1;return land()}
  if(d.state){const s=SPOTS.filter(x=>x.s==d.state&&!x.closed),m=s[s.length>>1];S.home={la:m.lat,lo:m.lon,st:d.state,zip:''};S.man=1;S.F.near='150';return land()}
  if('now'in d||d.jump){S.mt=d.jump?+d.jump:null;S.md=!d.jump||S.mt<NOW+1440?DAYS[0]:iso(S.mt);S.day=iso(mT());return draw()}
- if(d.z){V.z=Math.max(.05,Math.min(6,V.z*d.z));$('.map',ph).innerHTML=mapSvg();return}
+ if(d.z){V.u=1;V.z=Math.max(.05,Math.min(6,V.z*d.z));$('.map',ph).innerHTML=mapSvg();return}
  if(d.star){S.pins=S.pins.includes(d.star)?S.pins.filter(x=>x!=d.star):[...S.pins,d.star];save();return draw()}
  if(d.save){S.trips=S.trips.includes(d.save)?S.trips.filter(x=>x!=d.save):[...S.trips,d.save];save();if(NAT)NAT.trips(S.trips.map(k=>{const[id,t]=k.split('|'),s=spot(id);return s&&{key:k,name:s.n,start:+t-60,label:tm(+t-60)}}).filter(Boolean),S.trips.includes(d.save)).then(on=>{S.rem=on;draw()});return draw()}
  if('about'in d){S.about=!S.about;return draw()}
@@ -347,7 +350,7 @@ ph.addEventListener('keydown',e=>{const g=e.target.closest('g[data-pin]');if(g&&
 ph.addEventListener('change',e=>{const d=e.target.dataset;if(d.f){S.F[d.f]=e.target.value;save();if(S.tab=='map'){S.sel='';if(!area().some(s=>s.id==S.spot))S.spot=(area().find(s=>!s.closed)||spot(S.spot)).id}setT();draw();$('#f-'+d.f)?.focus({preventScroll:true})}else if(d.c)S.ck[d.c]=e.target.checked});
 ph.addEventListener('input',e=>{if(e.target.id=='ms'){const v=+e.target.value;S.mt=!v&&S.md==DAYS[0]?null:mBase()+v;return mapLive()}if(e.target.id=='ts'){S.t=dayT(S.day)+ +e.target.value;live()}if(e.target.id=='zip'){ZV=e.target.value=e.target.value.replace(/\D/g,'').slice(0,5);$('#zr').innerHTML=zres()}});
 ph.addEventListener('pointerdown',e=>{moved=false;if(e.target.closest('.map'))drag=[e.clientX,e.clientY,V.x,V.y]});
-addEventListener('pointermove',e=>{if(!drag)return;const x=e.clientX-drag[0],y=e.clientY-drag[1];if(Math.hypot(x,y)>6)moved=true;if(moved){const k=390/ph.clientWidth;V.x=drag[2]-x*k/V.z;V.y=drag[3]-y*k/V.z;const m=$('.map',ph);if(m)m.innerHTML=mapSvg()}});
+addEventListener('pointermove',e=>{if(!drag)return;const x=e.clientX-drag[0],y=e.clientY-drag[1];if(Math.hypot(x,y)>6)moved=true;if(moved){V.u=1;const k=390/ph.clientWidth;V.x=drag[2]-x*k/V.z;V.y=drag[3]-y*k/V.z;const m=$('.map',ph);if(m)m.innerHTML=mapSvg()}});
 for(const n of['pointerup','pointercancel'])addEventListener(n,()=>{drag=null});
 const sea=()=>{for(const b of document.querySelectorAll('[data-sea]'))b.setAttribute('aria-pressed',+b.dataset.sea==CALM)};
 $('.ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='redo'){S.ob=1;ZV='';S.win=null;S.crab=null;S.pick=false}else{CALM=+b.dataset.sea;WC={};sea()}draw()});
