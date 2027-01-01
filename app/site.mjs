@@ -20,7 +20,8 @@ try {
   forecast = await loadAll(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date())); live = Date.now();
 } catch (e) { // a service is down: keep the copy already on the website
   const old = await fetch(cfg.siteUrl.replace(/\/$/, '') + '/forecast.json').then(r => r.ok ? r.json() : null).catch(() => null);
-  if (old?.data?.tides && old.fetchedAt > live) { forecast = old.data; live = old.fetchedAt; }
+  const whole = d => ['tides', 'curr', 'sea', 'air'].every(k => d?.[k] && Object.keys(forecast[k]).every(i => d[k][i])); // the old copy may not know newly added spots
+  if (whole(old?.data) && old.fetchedAt > live) { forecast = old.data; live = old.fetchedAt; }
   console.log(`Using the last good forecast, from ${forecast.from}: ${e.message}`);
 }
 fs.writeFileSync(at('site-dist/index.html'), appPage({ app: true, web: true, forecast, rulesUrl: 'rules.json', privacyUrl: 'privacy.html' }));

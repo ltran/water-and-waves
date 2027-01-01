@@ -136,6 +136,8 @@ async function main() {
     gear: {
       snareLoopsMax: num(find('snare loops', B.prose, /Crab loop traps may have up to ([\w-]+) loops/)),
       perPersonOnPublicPier: num(find('pier gear limit', B.prose, /or ([\w-]+) nets, traps or other appliances used to take crabs/)),
+      snaresNorthOf: find('where snares are allowed', B.prose, /Crab traps, including crab loop traps, may be used north of (Point Arguello), Santa Barbara County/),
+      hoopNetCheckHours: num(find('hoop net check', B.prose, /contents of the hoop net at intervals not to exceed (\w+) hours/)),
       trapsBannedUntil: trap ? { date: isoDate(trap[2]), time: trap[1] } : null,
     },
     advice: { discardGuts: /strongly recommends removing and discarding/.test(dungPage) },

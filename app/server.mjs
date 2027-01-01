@@ -21,7 +21,7 @@ let fc = null, busy = null, failedAt = 0;
 try { fc = JSON.parse(fs.readFileSync(FC, 'utf8')); } catch {}
 fc ??= { fetchedAt: 0, data: JSON.parse(fs.readFileSync(path.join(dir, 'saved-forecast.json'), 'utf8')) };
 const stale = () => Date.now() - fc.fetchedAt > FRESH || fc.data.from != today();
-const refresh = () => busy ??= loadAll(today()).then(data => { fc = { fetchedAt: Date.now(), data }; fs.writeFileSync(FC, JSON.stringify(fc)); log('Forecast updated'); })
+const refresh = () => busy ??= loadAll(today(), fc.data).then(data => { fc = { fetchedAt: Date.now(), data }; fs.writeFileSync(FC, JSON.stringify(fc)); log('Forecast updated'); })
   .catch(e => { failedAt = Date.now(); log('Forecast update failed, keeping the last one:', e.message); }).finally(() => { busy = null; });
 async function forecast() { if (stale() && Date.now() - failedAt > 60e3) await refresh(); return fc; }
 

@@ -9,7 +9,11 @@ export function page({ app = false, forecast, native = '', rulesUrl = '', privac
   const put = (a, b) => { if (h.split(a).length != 2) throw new Error('Template marker missing: ' + a); h = h.replace(a, () => b); };
   // Mark California piers and jetties on the state's license-free list.
   h = h.replace(/\{id:'(\w+)',n:[^\n]*?s:'CA',type:'(pier|jetty)',lat:([\d.]+),lon:(-[\d.]+),/g, (m, id, t, a, o) =>
-    licenseFreePiers.some(p => Math.hypot((p.lat - a) * 111, (p.lon - o) * 88) < 1.2) ? m + 'free:1,' : m);
+  {
+    const L = licenseFreePiers.map(p => [Math.hypot((p.lat - a) * 111, (p.lon - o) * 88), p]).sort((x, y) => x[0] - y[0]);
+    // The state also marks piers that are closed. A spot's own closed text, further along its line, wins.
+    return m + (L[0][0] < 1.2 ? 'free:1,' : '') + (L[0][0] < .3 && /closed/i.test(L[0][1].name) ? "closed:'The state lists this pier as closed.'," : '');
+  });
   put('/*CARULES*/', js(slim)); put('/*OWRULES*/', js(ow)); put('/*APP*/false', String(app));
   put('/*LOADER*/', app && !native && !web ? '' : F('forecast.js')); put('/*SAVED*/', js(forecast)); put('/*LAND*/', F('coastline.txt')); put('/*ZIPS*/', F('zips.txt'));
   put('/*CRABART*/', F('crab-art.js')); put('/*PHOTOS*/', F('photos.json')); put('/*APPHEAD*/', '');
