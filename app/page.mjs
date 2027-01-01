@@ -22,7 +22,7 @@ export function page({ app = false, forecast, native = '', rulesUrl = '', privac
     put('</head><body>', '</head><body class="app">');
     h = h.replace('<script>', () => '<script>' + native.replace(/<\/script/gi, '<\\/script') + '</script>\n<script>');
   } else if (app) {
-    put('<title>Crab times prototypes</title>', '<title>Crab Times</title>\n<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">\n<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Crab Times"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b4a7d">');
+    put('<title>Crab times prototypes</title>', '<title>Crab Times</title>\n<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png?v=2"><link rel="icon" href="icon-180.png?v=2">\n<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Crab Times"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b4a7d">');
     put('content="width=device-width,initial-scale=1"', 'content="width=device-width,initial-scale=1,viewport-fit=cover"');
     put('</head><body>', '</head><body class="app">');
   }
