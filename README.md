@@ -20,7 +20,3 @@ https://ltran.github.io/water-and-waves/ is the same app on GitHub Pages. The ph
 
 `npm run ios:build` builds the web files and copies them into the Xcode project in `ios/`. Steps to ship it are in `docs/ship-ios.md`.
 On Windows, `npx cap sync ios` needs Developer Mode; the GitHub build runs it on a Mac instead.
-
-## Design
-
-The look, and the reasons behind it, are in `designs.md`. Read it before changing the design.
