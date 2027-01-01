@@ -1,6 +1,6 @@
 {
   "state": "CA",
-  "fetchedAt": "2026-12-29T21:24:46.005Z",
+  "fetchedAt": "2027-01-01T18:13:39.754Z",
   "dungeness": {
     "dailyLimit": 10,
     "minInches": 5.75,
@@ -42,6 +42,8 @@
   "gear": {
     "snareLoopsMax": 6,
     "perPersonOnPublicPier": 2,
+    "snaresNorthOf": "Point Arguello",
+    "hoopNetCheckHours": 2,
     "trapsBannedUntil": {
       "date": "2027-01-02",
       "time": "8:01 a.m."
