@@ -15,7 +15,7 @@ export function page({ app = false, forecast, native = '', rulesUrl = '', privac
     return m + (L[0][0] < 1.2 ? 'free:1,' : '') + (L[0][0] < .3 && /closed/i.test(L[0][1].name) ? "closed:'The state lists this pier as closed.'," : '');
   });
   put('/*CARULES*/', js(slim)); put('/*OWRULES*/', js(ow)); put('/*APP*/false', String(app));
-  put('/*LOADER*/', app && !native && !web ? '' : F('forecast.js')); put('/*SAVED*/', js(forecast)); put('/*LAND*/', F('coastline.txt')); put('/*ZIPS*/', F('zips.txt'));
+  put('/*LOADER*/', app && !native && !web ? '' : F('forecast.js')); put('/*SAVED*/', js(forecast)); put('/*LAND*/', F('coastline.txt')); put('/*ZIPS*/', F('zips.txt')); put('/*PLACES*/', F('places.txt'));
   put('/*CRABART*/', F('crab-art.js')); put('/*PHOTOS*/', F('photos.json')); put('/*APPHEAD*/', '');
   put("/*RULESURL*/''", js(rulesUrl)); put("/*PRIVACYURL*/''", js(privacyUrl));
   if (native || web) // system font: nothing is fetched from Google
